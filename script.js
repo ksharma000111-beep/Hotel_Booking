@@ -1,58 +1,65 @@
-// ================= MOBILE NAVIGATION =================
-
-
-// Get HTML Elements
+// ================= MOBILE NAVIGATION - KULDEEP =================
 
 const menuToggle = document.getElementById("menuToggle");
-
 const navLinks = document.getElementById("navLinks");
 
-
-// Open and Close Mobile Menu
-
-menuToggle.addEventListener("click", function() {
-
-    navLinks.classList.toggle("open");
-
-    // Check Menu Status
-
-    const isOpen = navLinks.classList.contains("open");
-
-    // Update Accessibility Attribute
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-});
-
-
-// Close Menu After Clicking Navigation Link
-
-document.querySelectorAll(".nav-links a").forEach(function(link) {
-
-    link.addEventListener("click", function() {
-
-        navLinks.classList.remove("open");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
+if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+        navLinks.classList.toggle("open");
+        const isOpen = navLinks.classList.contains("open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
     });
 
-});
+    document.querySelectorAll(".nav-links a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+        });
+    });
+
+    document.addEventListener("click", function (event) {
+        if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+            navLinks.classList.remove("open");
+            menuToggle.setAttribute("aria-expanded", "false");
+        }
+    });
+}
 
 
-// Close Menu When Clicking Outside
+// ================= CONTACT FORM - GAUTAM =================
 
-document.addEventListener("click", function(event) {
+const contactForm = document.getElementById("contactForm");
 
-    if (
-        !navLinks.contains(event.target) &&
-        !menuToggle.contains(event.target)
-    ) {
+if (contactForm) {
+    contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
 
-        navLinks.classList.remove("open");
+        const name = document.getElementById("contactName").value.trim();
+        const email = document.getElementById("contactEmail").value.trim().toLowerCase();
+        const message = document.getElementById("contactMessageInput").value.trim();
+        const status = document.getElementById("contactStatus");
 
-        menuToggle.setAttribute("aria-expanded", "false");
+        if (!name || !email || !message) {
+            status.textContent = "Please fill in all fields.";
+            return;
+        }
 
-    }
+        const contactData = {
+            name: name,
+            email: email,
+            message: message,
+            date: new Date().toISOString()
+        };
 
-});
+        try {
+            const messages = JSON.parse(localStorage.getItem("stayease_messages") || "[]");
+            messages.push(contactData);
+            localStorage.setItem("stayease_messages", JSON.stringify(messages));
+
+            status.textContent = "Thank you! Your message has been saved successfully.";
+            contactForm.reset();
+        } catch (error) {
+            status.textContent = "Unable to save your message. Please try again.";
+        }
+    });
+}
