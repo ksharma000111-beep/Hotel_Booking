@@ -1,0 +1,261 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #14251d;
+    font-family: 'DM Sans', sans-serif;
+}
+
+.container {
+    width: 850px;
+    max-width: 95%;
+    min-height: 540px;
+    background: #fffdf7;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #1c3025;
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.sub {
+    color: #888;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.form-container {
+    position: absolute;
+    top: 0;
+    height: 100%;
+    width: 50%;
+    transition: all 0.7s ease-in-out;
+}
+
+form {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 35px;
+    background: #fffdf7;
+}
+
+input:not([type="checkbox"]) {
+    width: 100%;
+    padding: 13px 12px;
+    margin: 7px 0;
+    border: none;
+    border-bottom: 1px solid #b9c2b8;
+    background: transparent;
+    outline: none;
+    font-size: 13px;
+    color: #24392d;
+}
+
+input:focus {
+    border-bottom: 1px solid #9b7945;
+}
+
+button {
+    background: #284c37;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 35px;
+    margin-top: 22px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #a48650;
+}
+
+.options {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    font-size: 10px;
+}
+
+.options label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.options a,
+.switch-text a {
+    color: #9b7945;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.switch-text {
+    font-size: 11px;
+    margin-top: 25px;
+    color: #777;
+}
+
+.sign-in-container {
+    left: 0;
+    z-index: 2;
+}
+
+.sign-up-container {
+    left: 0;
+    opacity: 0;
+    z-index: 1;
+}
+
+.container.active .sign-in-container {
+    transform: translateX(100%);
+}
+
+.container.active .sign-up-container {
+    transform: translateX(100%);
+    opacity: 1;
+    z-index: 5;
+}
+
+.overlay-container {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 50%;
+    height: 100%;
+    overflow: hidden;
+    z-index: 10;
+    transition: transform 0.7s ease-in-out;
+}
+
+.container.active .overlay-container {
+    transform: translateX(-100%);
+}
+
+.overlay {
+    position: relative;
+    left: -100%;
+    width: 200%;
+    height: 100%;
+    background:
+        linear-gradient(rgba(13, 35, 23, 0.55), rgba(13, 35, 23, 0.75)),
+        url("images/hotel.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    transform: translateX(0);
+    transition: transform 0.7s ease-in-out;
+}
+
+.container.active .overlay {
+    transform: translateX(50%);
+}
+
+.overlay-panel {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 35px;
+    transition: transform 0.7s ease-in-out;
+}
+
+.overlay-panel h1 {
+    color: #fffdf7;
+    font-size: 35px;
+}
+
+.overlay-panel p {
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 15px 0;
+    color: #e4e8df;
+}
+
+.overlay-left {
+    transform: translateX(-20%);
+}
+
+.container.active .overlay-left {
+    transform: translateX(0);
+}
+
+.overlay-right {
+    right: 0;
+    transform: translateX(0);
+}
+
+.container.active .overlay-right {
+    transform: translateX(20%);
+}
+
+button.ghost {
+    border: 1px solid #e2c58f;
+    background: transparent;
+}
+
+button.ghost:hover {
+    background: #a48650;
+    border-color: #a48650;
+}
+
+@media (max-width: 650px) {
+
+    .container {
+        min-height: 650px;
+        max-width: 92%;
+    }
+
+    .form-container {
+        width: 100%;
+    }
+
+    .overlay-container {
+        display: none;
+    }
+
+    .container.active .sign-in-container {
+        transform: translateX(-100%);
+    }
+
+    .container.active .sign-up-container {
+        transform: translateX(0);
+    }
+
+    .sign-up-container {
+        transform: translateX(100%);
+        opacity: 1;
+    }
+
+    form {
+        padding: 30px;
+    }
+}
