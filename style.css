@@ -1,0 +1,507 @@
+/* ================= BASIC SETTINGS ================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+
+    --black: #111111;
+
+    --gold: #d4af37;
+
+    --white: #ffffff;
+
+    --text: #262626;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+    scroll-padding-top: 82px;
+
+}
+
+body {
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    color: var(--text);
+
+    line-height: 1.6;
+
+}
+
+a {
+
+    text-decoration: none;
+
+    color: inherit;
+
+}
+
+button {
+
+    font: inherit;
+
+    cursor: pointer;
+
+}
+
+.container {
+
+    width: min(1120px, 90%);
+
+    margin: auto;
+
+}
+
+
+
+/* ================= NAVIGATION BAR ================= */
+
+.header {
+
+    height: 74px;
+
+    background: white;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+
+    border-bottom: 1px solid #eeeeee;
+
+}
+
+.navbar {
+
+    height: 100%;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+}
+
+
+/* Website Logo */
+
+.logo {
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+
+    color: var(--black);
+
+}
+
+.logo span {
+
+    color: #b18c25;
+
+}
+
+
+/* Navigation Links */
+
+.nav-links {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 20px;
+
+    font-size: 13px;
+
+    font-weight: 700;
+
+}
+
+.nav-links a {
+
+    transition: 0.3s;
+
+}
+
+.nav-links a:hover {
+
+    color: #a27d19;
+
+}
+
+
+/* Login Button */
+
+.nav-account {
+
+    background: var(--black);
+
+    color: white !important;
+
+    padding: 10px 13px;
+
+}
+
+.nav-account:hover {
+
+    background: #b18c25;
+
+}
+
+
+/* Mobile Menu Button */
+
+.menu-toggle {
+
+    display: none;
+
+    border: none;
+
+    background: none;
+
+    font-size: 25px;
+
+    color: var(--black);
+
+}
+
+
+
+/* ================= HOME PAGE ================= */
+
+.hero {
+
+    height: 540px;
+
+    position: relative;
+
+    background-image: url(
+        "https://images.unsplash.com/photo-1611892440504-42a792e24d32?auto=format&fit=crop&w=1800&q=85"
+    );
+
+    background-position: center;
+
+    background-size: cover;
+
+    display: flex;
+
+    align-items: center;
+
+    color: white;
+
+}
+
+
+/* Dark Background Overlay */
+
+.hero-overlay {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        90deg,
+        rgba(0,0,0,0.82),
+        rgba(0,0,0,0.24)
+    );
+
+}
+
+
+/* Homepage Content */
+
+.hero-content {
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+
+/* Small Welcome Text */
+
+.eyebrow {
+
+    font-size: 11px;
+
+    letter-spacing: 3px;
+
+    font-weight: bold;
+
+    color: var(--gold);
+
+    margin-bottom: 12px;
+
+}
+
+
+/* Main Heading */
+
+.hero h1 {
+
+    font-size: clamp(42px, 6vw, 68px);
+
+    line-height: 1.1;
+
+    margin-bottom: 18px;
+
+}
+
+
+/* Gold Heading */
+
+.hero h1 span {
+
+    color: var(--gold);
+
+}
+
+
+/* Description */
+
+.hero-description {
+
+    max-width: 480px;
+
+    color: #eeeeee;
+
+    margin-bottom: 25px;
+
+    font-size: 15px;
+
+}
+
+
+
+/* ================= EXPLORE BUTTON ================= */
+
+.btn {
+
+    border: none;
+
+    padding: 13px 19px;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 12px;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+
+}
+
+.btn:hover {
+
+    transform: translateY(-3px);
+
+}
+
+.btn-gold {
+
+    background: var(--gold);
+
+    color: #111111;
+
+}
+
+.btn-gold:hover {
+
+    background: white;
+
+}
+
+
+
+/* ================= FOOTER ================= */
+
+.footer {
+
+    background: #111111;
+
+    color: #bbbbbb;
+
+    padding: 25px 0;
+
+}
+
+.footer-content {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+    font-size: 12px;
+
+}
+
+.footer .logo {
+
+    color: white;
+
+}
+
+.footer a:hover {
+
+    color: var(--gold);
+
+}
+
+
+
+/* ================= TABLET RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+
+        gap: 10px;
+
+        font-size: 11px;
+
+    }
+
+}
+
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+@media (max-width: 650px) {
+
+    html {
+
+        scroll-padding-top: 68px;
+
+    }
+
+    .header {
+
+        height: 66px;
+
+    }
+
+    /* Show Mobile Menu Button */
+
+    .menu-toggle {
+
+        display: block;
+
+    }
+
+
+    /* Hide Navigation Links Initially */
+
+    .nav-links {
+
+        display: none;
+
+        position: absolute;
+
+        top: 66px;
+
+        left: 0;
+
+        right: 0;
+
+        background: white;
+
+        padding: 14px 5%;
+
+        box-shadow: 0 10px 20px #0002;
+
+        flex-direction: column;
+
+        align-items: stretch;
+
+        gap: 0;
+
+    }
+
+
+    /* Display Menu When Open */
+
+    .nav-links.open {
+
+        display: flex;
+
+    }
+
+
+    .nav-links a {
+
+        padding: 10px;
+
+    }
+
+
+    .nav-account {
+
+        text-align: center;
+
+        margin-top: 7px;
+
+    }
+
+
+    /* Mobile Homepage */
+
+    .hero {
+
+        height: 470px;
+
+        background-position: 60% center;
+
+    }
+
+    .hero h1 {
+
+        font-size: 46px;
+
+    }
+
+    .hero-description {
+
+        font-size: 13px;
+
+    }
+
+
+    /* Mobile Footer */
+
+    .footer-content {
+
+        flex-direction: column;
+
+        text-align: center;
+
+    }
+
+}
