@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking | Account</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <div class="container" id="container">
+
+        <div class="form-container sign-up-container">
+            <form id="signupForm">
+
+                <h1>Create Account</h1>
+                <p class="sub">Begin your journey with us</p>
+
+                <input type="text" placeholder="Full Name" id="name" required>
+
+                <input type="email" placeholder="Email Address" id="signupEmail" required>
+
+                <input type="tel" placeholder="Phone Number" id="phone" required>
+
+                <input type="password" placeholder="Password" id="signupPassword" required>
+
+                <input type="password" placeholder="Confirm Password" id="confirmPassword" required>
+
+                <button type="submit">SIGN UP</button>
+
+                <p class="switch-text">
+                    Already have an account?
+                    <a href="#" id="loginLink">Sign In</a>
+                </p>
+
+            </form>
+        </div>
+
+
+        <div class="form-container sign-in-container">
+            <form id="loginForm">
+
+                <h1>Welcome Back</h1>
+                <p class="sub">Sign in to continue your journey</p>
+
+                <input type="email" placeholder="Email Address" required>
+
+                <input type="password" placeholder="Password" required>
+
+                <div class="options">
+                    <label>
+                        <input type="checkbox">
+                        Remember me
+                    </label>
+
+                    <a href="#">Forgot password?</a>
+                </div>
+
+                <button type="submit">LOGIN</button>
+
+                <p class="switch-text">
+                    Don't have an account?
+                    <a href="#" id="signupLink">Sign Up</a>
+                </p>
+
+            </form>
+        </div>
+
+
+        <div class="overlay-container">
+
+            <div class="overlay">
+
+                <div class="overlay-panel overlay-left">
+
+                    <h1>Welcome Back!</h1>
+
+                    <p>
+                        Your next getaway is just a few clicks away.
+                        Sign in and discover your perfect stay.
+                    </p>
+
+                    <button class="ghost" id="signInButton">
+                        SIGN IN
+                    </button>
+
+                </div>
+
+
+                <div class="overlay-panel overlay-right">
+
+                    <h1>Discover Your Stay</h1>
+
+                    <p>
+                        Explore beautiful destinations,
+                        find exceptional stays and make
+                        unforgettable memories.
+                    </p>
+
+                    <button class="ghost" id="signUpButton">
+                        CREATE ACCOUNT
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="auth.js"></script>
+
+</body>
+</html>
