@@ -1,4 +1,3 @@
-// ================= MOBILE NAVIGATION - KULDEEP =================
 
 const menuToggle = document.getElementById("menuToggle");
 const navLinks = document.getElementById("navLinks");
@@ -25,8 +24,6 @@ if (menuToggle && navLinks) {
     });
 }
 
-
-// ================= CONTACT FORM - GAUTAM =================
 
 const contactForm = document.getElementById("contactForm");
 
