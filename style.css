@@ -505,3 +505,229 @@ button {
     }
 
 }
+
+/* ================= ABOUT US AND CONTACT - GAUTAM ================= */
+
+.section {
+    padding: 75px 7%;
+}
+
+.section.soft {
+    background: #f8f6f1;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.eyebrow.dark {
+    color: #a58320;
+}
+
+.section-title h2 {
+    font-family: Georgia, serif;
+    font-size: 38px;
+    margin-bottom: 12px;
+    color: #222;
+}
+
+.section-title h2 span {
+    color: #b18c25;
+}
+
+.section-title > p:last-child {
+    color: #777;
+    font-size: 14px;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.about-text h3,
+.contact-info > h3 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin-bottom: 18px;
+    color: #222;
+}
+
+.about-text p,
+.contact-info > p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+.about-features {
+    display: grid;
+    gap: 15px;
+}
+
+.feature-card {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-4px);
+    border-color: #c5a34c;
+    box-shadow: 0 8px 20px #0000000c;
+}
+
+.feature-card span {
+    color: #b18c25;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.feature-card h4 {
+    font-family: Georgia, serif;
+    font-size: 18px;
+    margin: 8px 0;
+}
+
+.feature-card p {
+    font-size: 13px;
+    color: #777;
+}
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 50px;
+    align-items: start;
+}
+
+.contact-info {
+    padding: 15px 5px;
+}
+
+.contact-detail {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.contact-detail > span {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    background: #f4efdf;
+    color: #a58320;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    border-radius: 6px;
+}
+
+.contact-detail h4 {
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.contact-detail p {
+    font-size: 12px;
+    color: #777;
+}
+
+.form-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #eee;
+    box-shadow: 0 8px 30px #0000000a;
+}
+
+.form-card h3 {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    margin-bottom: 25px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.input-group input,
+.input-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+.input-group input:focus,
+.input-group textarea:focus {
+    border-color: #b18c25;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.btn-dark {
+    background: #252525;
+    color: white;
+    border-radius: 5px;
+}
+
+.btn-dark:hover {
+    background: #a58320;
+}
+
+.full {
+    width: 100%;
+}
+
+.message {
+    margin-top: 15px;
+    font-size: 13px;
+    color: #287a43;
+}
+
+@media (max-width: 650px) {
+    .section {
+        padding: 50px 6%;
+    }
+
+    .section-title h2 {
+        font-size: 30px;
+    }
+
+    .about-content,
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .about-text h3,
+    .contact-info > h3 {
+        font-size: 23px;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+}
