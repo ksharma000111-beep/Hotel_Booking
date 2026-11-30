@@ -22,6 +22,8 @@
             <a href="#hotels">Estimate Cost</a>
             <a href="#about">About</a>
             <a href="#contact">Contact</a>
+            <a href="#profileSection">My Profile</a>
+            <a href="#bookingHistorySection">Booking History</a>
             <a class="nav-account" href="#login">Login / Register</a>
             </div>
         </nav>
@@ -285,6 +287,101 @@
                 </div>
             </div>
         </section>
+        <!-- USER PROFILE SECTION -->
+<section class="section soft" id="profileSection">
+    <div class="container">
+
+        <div class="section-title">
+            <p class="eyebrow dark">MY ACCOUNT</p>
+            <h2>User <span>Profile</span></h2>
+            <p>Manage your personal information.</p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-heading">
+                <div class="profile-avatar" id="profileAvatar">U</div>
+                <div>
+                    <h3 id="profileDisplayName">Your Profile</h3>
+                    <p>StayEase Member</p>
+                </div>
+            </div>
+
+            <form id="profileForm">
+
+                <div class="profile-fields">
+                    <div class="input-group">
+                        <label for="profileName">Full Name</label>
+                        <input type="text" id="profileName"
+                            placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="profileEmail">Email Address</label>
+                        <input type="email" id="profileEmail"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="profilePhone">Phone Number</label>
+                        <input type="tel" id="profilePhone"
+                            placeholder="Enter your phone number">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="profileCity">City</label>
+                        <input type="text" id="profileCity"
+                            placeholder="Enter your city">
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-gold">
+                    Save Profile →
+                </button>
+
+                <p id="profileMessage" class="message"></p>
+
+            </form>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- BOOKING HISTORY SECTION -->
+<section class="section" id="bookingHistorySection">
+
+    <div class="container">
+
+        <div class="section-title">
+            <p class="eyebrow dark">MY BOOKINGS</p>
+            <h2>Booking <span>History</span></h2>
+            <p>View your previously saved booking estimates.</p>
+        </div>
+
+        <div class="history-summary">
+            <div>
+                <span>Total Saved Estimates</span>
+                <h2 id="historyCount">0</h2>
+            </div>
+
+            <div>
+                <span>Latest Activity</span>
+                <h2 id="latestBooking">No Activity</h2>
+            </div>
+        </div>
+
+        <div id="bookingHistoryList" class="booking-history-list">
+
+            <div class="empty-history">
+                <h3>No Booking History Yet</h3>
+                <p>Your saved booking estimates will appear here.</p>
+                <a href="#hotels" class="btn btn-gold">
+                    Explore Hotels →
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
     </main>
 
     <footer class="footer">

@@ -659,3 +659,194 @@ if (expenseBookNow) {
 }
 
 displayHotels();
+
+const profileForm = document.getElementById("profileForm");
+
+const profileName = document.getElementById("profileName");
+const profileEmail = document.getElementById("profileEmail");
+const profilePhone = document.getElementById("profilePhone");
+const profileCity = document.getElementById("profileCity");
+
+function updateProfileDisplay(profile) {
+    const name = profile ? profile.name : "";
+    document.getElementById("profileDisplayName").textContent =
+        name || "Your Profile";
+
+    document.getElementById("profileAvatar").textContent =
+        name ? name.charAt(0).toUpperCase() : "U";
+}
+
+function loadProfile() {
+    const profile = JSON.parse(
+        localStorage.getItem("stayease_profile") || "null"
+    );
+}
+
+if (profileForm) {
+    profileForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+        const profile = {
+            name: profileName.value.trim(),
+            email: profileEmail.value.trim(),
+            phone: profilePhone.value.trim(),
+            city: profileCity.value.trim()
+        };
+
+        try {
+            localStorage.setItem(
+                "stayease_profile",
+                JSON.stringify(profile)
+            );
+            profileForm.reset();
+            updateProfileDisplay(profile);
+
+            document.getElementById("profileMessage").textContent =
+                "Profile saved successfully!";
+
+        } catch (error) {
+            document.getElementById("profileMessage").textContent =
+                "Unable to save your profile.";
+        }
+
+    });
+
+}
+loadProfile();
+
+const bookingHistoryList =
+    document.getElementById("bookingHistoryList");
+
+function displayBookingHistory() {
+    if (!bookingHistoryList) return;
+    const bookings = JSON.parse(
+        localStorage.getItem("stayease_history") || "[]"
+    );
+    document.getElementById("historyCount").textContent =
+        bookings.length;
+    if (bookings.length === 0) {
+        document.getElementById("latestBooking").textContent =
+            "No Activity";
+        bookingHistoryList.innerHTML = `
+            <div class="empty-history">
+                <h3>No Booking History Yet</h3>
+                <p>Your saved booking estimates will appear here.</p>
+                <a href="#hotels" class="btn btn-gold">
+                    Explore Hotels →
+                </a>
+            </div>
+        `;
+        return;
+    }
+    document.getElementById("latestBooking").textContent =
+        new Date(bookings[0].savedAt).toLocaleDateString();
+
+    bookingHistoryList.innerHTML = bookings.map(function(booking) {
+        return `
+            <div class="history-card">
+
+                <div class="history-card-header">
+                    <h3>${booking.hotelName}</h3>
+
+                    <span class="history-status">
+                        Estimate Only
+                    </span>
+                </div>
+
+                <div class="history-details">
+
+                    <div class="history-detail">
+                        <span>Room Type</span>
+                        <strong>${booking.roomName}</strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Guests</span>
+                        <strong>${booking.guests}</strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Nights</span>
+                        <strong>${booking.nights}</strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Rooms Required</span>
+                        <strong>${booking.roomsRequired}</strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Booking Date</span>
+                        <strong>
+                            ${new Date(booking.savedAt).toLocaleDateString()}
+                        </strong>
+                    </div>
+
+                    <div class="history-detail">
+                        <span>Hotel Currency</span>
+                        <strong>${booking.currency}</strong>
+                    </div>
+
+                </div>
+
+                <div class="history-total">
+                    <span>Estimated Total</span>
+
+                    <strong>
+                        ${formatPrice(booking.grandTotal, booking.currency)}
+                    </strong>
+                </div>
+
+            </div>
+        `;
+
+    }).join("");
+}
+
+if (expenseBookNow) {
+    expenseBookNow.addEventListener("click", function() {
+        if (!currentHotel || !selectedRoom) {
+            document.getElementById("expenseBookingMessage").textContent =
+                "Please select a room first.";
+            return;
+        }
+        calculateExpenditure();
+        if (!latestExpenditure) return;
+        try {
+
+            const booking = {
+                ...latestExpenditure,
+                savedAt: new Date().toISOString(),
+                status: "Demo estimate only"
+            };
+
+            localStorage.setItem(
+                "stayease_expenditure",
+                JSON.stringify(booking)
+            );
+
+            const bookings = JSON.parse(
+                localStorage.getItem("stayease_history") || "[]"
+            );
+            bookings.unshift(booking);
+
+            localStorage.setItem(
+                "stayease_history",
+                JSON.stringify(bookings)
+            );
+
+            guestCountInput.value = "";
+            nightCountInput.value = "";
+
+            latestExpenditure = null;
+
+            document.getElementById("expenseBookingMessage").textContent =
+                "Your estimate has been saved successfully!";
+
+            displayBookingHistory();
+        } catch (error) {
+            document.getElementById("expenseBookingMessage").textContent =
+                "Unable to save your estimate.";
+        }
+    });
+}
+displayBookingHistory();
