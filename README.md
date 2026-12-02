@@ -10,8 +10,8 @@ StayEase is a combined hotel website project developed as part of the SpireX Fou
 - **Barira:** Hotel Details Page
 - **Sanchita:** Login and Register Page
 - **Sudharsan:** Expenditure Calculator
-- **Yamini:** Booking Form (Pending)
-- **Amarah:** User Profile and Previous Bookings (Pending)
+- **Yamini:** Booking Form
+- **Amarah:** User Profile and Previous Bookings
 
 ## Project Structure
 
@@ -85,8 +85,34 @@ StayEase/
 - Contact messages are stored locally in the visitor's browser.
 - Login and registration are frontend demonstrations and do not provide real authentication.
 - A backend and database would be required for actual bookings, secure authentication, and server-side message storage.
-- The booking form and user profile/previous bookings features are pending integration.
 
 ## Project Purpose
 
 The purpose of StayEase is to demonstrate frontend web development skills through a collaborative hotel website project, combining multiple team members' contributions into one integrated application.
+## Booking Form, Login and Storage Keys
+
+- Booking form (`#booking`) validates name, email, phone, guests, hotel, room and dates, calculates nights and total price, shows a confirmation and saves to `stayease_bookings`.
+- Register/Login/Logout use `stayease_users` and `stayease_currentUser` (demo only, Local Storage is not secure authentication).
+- Contact messages are saved in `stayease_contactMessages`.
+- Booking History shows confirmed bookings of the logged-in user plus saved estimates (`stayease_history`).
+
+## Website Structure
+
+```text
+STAYEASE
+   |
+HOME PAGE
+   |
+NAVIGATION
+   |
+   +--> Hotel Listing --> Login / Register --> User Profile --> Previous Bookings --> Contact Us
+   |
+   +--> Hotel Details --> Booking Form --> Price Calculator
+   |
+   +--> About Us
+```
+
+Final single-page section order (with IDs):
+Home `#home` > Hotel Listing `#hotels` > Hotel Details `#hotelDetails` (opens from "View Details") > Booking Form `#booking` > Price Calculator `#calculator` > About Us `#about` > Login / Register `#login` (alias `#account`) > User Profile `#profileSection` (alias `#profile`) > Previous Bookings `#bookingHistorySection` > Contact Us `#contact`.
+
+The Hotel Details page also has its own expenditure estimate (room, food, service and tax) that is saved as an estimate in the booking history.
